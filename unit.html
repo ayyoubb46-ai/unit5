@@ -1,0 +1,816 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مساري — دليلك الذكي</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #130A2E;
+    --navy2: #1E1050;
+    --navy3: #2A1570;
+    --purple: #7B3FE4;
+    --indigo: #4B6EF5;
+    --gold: #F5A623;
+    --light-purple: #C4B0FF;
+    --gray-purple: #9B8EC4;
+    --white: #FFFFFF;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(19,10,46,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(123,63,228,0.2);
+    padding: 14px 5%;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo { display: flex; align-items: center; gap: 10px; }
+  .nav-logo .logo-icon {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: var(--purple);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; font-weight: 900; color: white;
+  }
+  .nav-logo span { font-size: 22px; font-weight: 700; }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a {
+    color: var(--light-purple); text-decoration: none;
+    font-size: 14px; font-weight: 600;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: white; }
+
+  /* SECTIONS */
+  section { padding: 100px 8%; }
+  section:first-of-type { padding-top: 140px; }
+
+  .section-label {
+    display: inline-block;
+    background: rgba(123,63,228,0.15);
+    border: 1px solid rgba(123,63,228,0.4);
+    color: var(--light-purple);
+    font-size: 12px; font-weight: 700;
+    padding: 5px 16px; border-radius: 50px;
+    letter-spacing: 2px; margin-bottom: 20px;
+  }
+  h2.section-title {
+    font-size: clamp(28px, 4vw, 44px);
+    font-weight: 900; line-height: 1.2;
+    margin-bottom: 16px;
+  }
+  .section-subtitle {
+    font-size: 16px; color: var(--gray-purple);
+    max-width: 600px; line-height: 1.8;
+    margin-bottom: 56px;
+  }
+
+  /* HERO */
+  #hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; gap: 60px;
+    padding: 0 8%; padding-top: 90px;
+    position: relative; overflow: hidden;
+  }
+  .hero-orb {
+    position: absolute; border-radius: 50%;
+    filter: blur(80px); pointer-events: none; z-index: 0;
+  }
+  .orb1 { width: 500px; height: 500px; background: rgba(123,63,228,0.18); top: -100px; right: -100px; }
+  .orb2 { width: 400px; height: 400px; background: rgba(75,110,245,0.12); bottom: -80px; left: 10%; }
+  .orb3 { width: 300px; height: 300px; background: rgba(245,166,35,0.08); top: 40%; left: 40%; }
+
+  .hero-content { position: relative; z-index: 1; }
+  .hero-logo {
+    display: inline-flex; align-items: center; gap: 12px; margin-bottom: 32px;
+  }
+  .hero-logo-icon {
+    width: 70px; height: 70px; border-radius: 20px;
+    background: linear-gradient(135deg, var(--purple), var(--indigo));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 36px; font-weight: 900;
+    box-shadow: 0 0 40px rgba(123,63,228,0.4);
+  }
+  .hero-logo-text h1 {
+    font-size: 42px; font-weight: 900; line-height: 1;
+  }
+  .hero-logo-text p { font-size: 13px; color: var(--light-purple); margin-top: 4px; }
+  .hero-tagline {
+    font-size: clamp(16px, 2vw, 20px);
+    color: var(--light-purple); line-height: 1.8;
+    margin-bottom: 36px; max-width: 480px;
+  }
+  .hero-slogan {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy); font-weight: 700; font-style: italic;
+    font-size: 15px; padding: 10px 28px; border-radius: 50px;
+    box-shadow: 0 0 30px rgba(245,166,35,0.3);
+  }
+  .hero-image-side { position: relative; z-index: 1; }
+  .hero-phone-frame {
+    background: rgba(123,63,228,0.08);
+    border: 1px solid rgba(123,63,228,0.25);
+    border-radius: 24px; padding: 16px;
+    position: relative;
+  }
+  .hero-phone-frame::before {
+    content: '';
+    position: absolute; inset: -1px;
+    border-radius: 25px;
+    background: linear-gradient(135deg, rgba(123,63,228,0.4), rgba(75,110,245,0.2), transparent);
+    z-index: -1;
+  }
+  .hero-phone-frame img { width: 100%; border-radius: 16px; display: block; }
+
+  /* PROBLEM */
+  #problem { background: rgba(255,255,255,0.02); }
+  .problem-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+  }
+  .problem-card {
+    background: var(--navy2);
+    border: 1px solid rgba(123,63,228,0.2);
+    border-radius: 16px; padding: 24px;
+    display: flex; align-items: center; gap: 16px;
+    transition: transform .2s, border-color .2s;
+  }
+  .problem-card:hover { transform: translateY(-4px); border-color: rgba(123,63,228,0.5); }
+  .problem-num {
+    flex-shrink: 0; width: 40px; height: 40px;
+    background: var(--gold); border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 16px; color: var(--navy);
+  }
+  .problem-card p { font-size: 15px; line-height: 1.6; }
+
+  /* SOLUTION */
+  #solution { }
+  .solution-layout { display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; align-items: center; }
+  .features-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+  }
+  .feature-item {
+    background: var(--navy2);
+    border: 1px solid rgba(75,110,245,0.2);
+    border-radius: 14px; padding: 18px;
+    display: flex; align-items: flex-start; gap: 12px;
+    transition: border-color .2s;
+  }
+  .feature-item:hover { border-color: rgba(75,110,245,0.5); }
+  .feature-dot {
+    flex-shrink: 0; width: 28px; height: 28px;
+    background: var(--purple); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px;
+  }
+  .feature-item p { font-size: 13px; line-height: 1.6; color: var(--light-purple); }
+
+  /* STEPS */
+  #steps { background: rgba(255,255,255,0.02); }
+  .steps-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+  .steps-list { display: flex; flex-direction: column; gap: 0; }
+  .step-item {
+    display: flex; gap: 20px; align-items: flex-start;
+    position: relative; padding-bottom: 28px;
+  }
+  .step-item:last-child { padding-bottom: 0; }
+  .step-left { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
+  .step-num {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 16px;
+  }
+  .step-line {
+    width: 2px; flex: 1; min-height: 28px;
+    background: linear-gradient(to bottom, rgba(123,63,228,0.6), rgba(123,63,228,0.1));
+    margin-top: 4px;
+  }
+  .step-item:last-child .step-line { display: none; }
+  .step-content { padding-top: 10px; }
+  .step-content h4 { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .step-content p { font-size: 13px; color: var(--gray-purple); line-height: 1.6; }
+
+  /* FEATURES 6-grid */
+  #features { }
+  .feat6-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px;
+  }
+  .feat6-card {
+    background: var(--navy2);
+    border-radius: 20px; padding: 28px 24px;
+    position: relative; overflow: hidden;
+    transition: transform .2s;
+    border: 1px solid transparent;
+  }
+  .feat6-card:hover { transform: translateY(-6px); }
+  .feat6-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+  }
+  .feat6-card.c1::before { background: var(--purple); }
+  .feat6-card.c2::before { background: var(--indigo); }
+  .feat6-card.c3::before { background: #5D3BE8; }
+  .feat6-card.c1 { border-color: rgba(123,63,228,0.2); }
+  .feat6-card.c2 { border-color: rgba(75,110,245,0.2); }
+  .feat6-card.c3 { border-color: rgba(93,59,232,0.2); }
+  .feat6-icon {
+    width: 48px; height: 48px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin-bottom: 16px;
+  }
+  .feat6-card h4 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
+  .feat6-card p { font-size: 13px; color: var(--gray-purple); line-height: 1.7; }
+
+  /* COMPARISON */
+  #compare { background: rgba(255,255,255,0.02); }
+  .compare-table {
+    width: 100%; border-collapse: collapse;
+  }
+  .compare-table th {
+    padding: 16px 24px; font-size: 16px; font-weight: 700;
+    text-align: center;
+  }
+  .compare-table th.col-masari { background: var(--purple); border-radius: 14px 14px 0 0; }
+  .compare-table th.col-trad { background: var(--navy3); color: var(--gray-purple); border-radius: 14px 14px 0 0; }
+  .compare-table th.col-vs { background: transparent; }
+  .compare-table td {
+    padding: 14px 24px; text-align: center; font-size: 14px;
+    border-bottom: 1px solid rgba(123,63,228,0.08);
+  }
+  .compare-table tr:nth-child(odd) td { background: rgba(255,255,255,0.02); }
+  .compare-table td.masari-col { font-weight: 700; color: white; }
+  .compare-table td.trad-col { color: var(--gray-purple); }
+  .vs-badge {
+    display: inline-block; background: var(--gold);
+    color: var(--navy); font-weight: 900; font-size: 11px;
+    padding: 4px 10px; border-radius: 50px;
+  }
+
+  /* BUSINESS MODEL */
+  #business { }
+  .biz-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+  }
+  .biz-card {
+    background: var(--navy2); border-radius: 20px;
+    overflow: hidden; text-align: center;
+    transition: transform .2s;
+    border: 1px solid rgba(123,63,228,0.2);
+  }
+  .biz-card:hover { transform: translateY(-6px); }
+  .biz-header { padding: 20px; }
+  .biz-num { font-size: 36px; font-weight: 900; margin-bottom: 4px; }
+  .biz-body { padding: 16px 20px 24px; }
+  .biz-body h4 { font-size: 15px; font-weight: 700; margin-bottom: 8px; }
+  .biz-body p { font-size: 12px; color: var(--gray-purple); line-height: 1.7; }
+
+  /* ROADMAP */
+  #roadmap { background: rgba(255,255,255,0.02); }
+  .roadmap-track {
+    display: flex; gap: 0; align-items: flex-start;
+    position: relative; padding-top: 20px;
+  }
+  .roadmap-track::before {
+    content: ''; position: absolute; top: 41px; right: 10%; left: 10%;
+    height: 2px; background: linear-gradient(to left, rgba(123,63,228,0.1), var(--purple), rgba(75,110,245,0.8), rgba(123,63,228,0.1));
+  }
+  .road-step { flex: 1; text-align: center; padding: 0 8px; }
+  .road-circle {
+    width: 44px; height: 44px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 16px; margin: 0 auto 16px;
+    position: relative; z-index: 1;
+  }
+  .road-card {
+    background: var(--navy2); border-radius: 14px;
+    padding: 16px 12px; margin-top: 0;
+    border: 1px solid rgba(123,63,228,0.2);
+  }
+  .road-card h4 { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+  .road-card p { font-size: 11px; color: var(--gray-purple); line-height: 1.6; }
+
+  /* CLOSING */
+  #closing {
+    text-align: center; padding: 120px 8%;
+    position: relative; overflow: hidden;
+  }
+  #closing .orb1 { right: auto; left: -100px; }
+  .closing-logo-icon {
+    width: 90px; height: 90px; border-radius: 24px;
+    background: linear-gradient(135deg, var(--purple), var(--indigo));
+    display: flex; align-items: center; justify-content: center;
+    font-size: 46px; font-weight: 900; margin: 0 auto 28px;
+    box-shadow: 0 0 60px rgba(123,63,228,0.5);
+  }
+  #closing h2 { font-size: clamp(36px, 5vw, 60px); font-weight: 900; margin-bottom: 20px; }
+  #closing .tagline-desc {
+    font-size: 16px; color: var(--light-purple);
+    max-width: 640px; margin: 0 auto 40px; line-height: 1.8;
+  }
+  .gold-pill {
+    display: inline-block; background: var(--gold);
+    color: var(--navy); font-size: 17px; font-weight: 700; font-style: italic;
+    padding: 14px 48px; border-radius: 50px;
+    box-shadow: 0 0 50px rgba(245,166,35,0.35);
+  }
+  .thanks { margin-top: 56px; font-size: 14px; color: var(--gray-purple); }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid rgba(123,63,228,0.15);
+    padding: 24px 8%; display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; color: var(--gray-purple);
+  }
+
+  /* Responsive */
+  @media (max-width: 900px) {
+    #hero, .solution-layout, .steps-layout { grid-template-columns: 1fr; }
+    .hero-image-side { order: -1; }
+    .feat6-grid { grid-template-columns: 1fr 1fr; }
+    .biz-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+    .roadmap-track { flex-wrap: wrap; }
+    .roadmap-track::before { display: none; }
+    .road-step { width: 50%; margin-bottom: 24px; }
+  }
+  @media (max-width: 600px) {
+    .feat6-grid, .biz-grid { grid-template-columns: 1fr; }
+    .features-grid { grid-template-columns: 1fr; }
+    .road-step { width: 100%; }
+    .compare-table th, .compare-table td { padding: 10px 12px; font-size: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-icon">M</div>
+    <span>مساري</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#problem">المشكلة</a></li>
+    <li><a href="#solution">الحل</a></li>
+    <li><a href="#features">المميزات</a></li>
+    <li><a href="#compare">المقارنة</a></li>
+    <li><a href="#roadmap">الخطة</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-orb orb1"></div>
+  <div class="hero-orb orb2"></div>
+  <div class="hero-orb orb3"></div>
+
+  <div class="hero-content">
+    <div class="hero-logo">
+      <div class="hero-logo-icon">M</div>
+      <div class="hero-logo-text">
+        <h1>مساري</h1>
+        <p>المنصة الذكية للتوجيه الدراسي</p>
+      </div>
+    </div>
+    <p class="hero-tagline">دليلك الذكي من الاختيار إلى النجاح — منصة رقمية متكاملة ترافق الطالب من اختيار التخصص حتى الانخراط في سوق العمل.</p>
+    <div class="hero-slogan">"خطوتك اليوم نحو نجاح الغد"</div>
+  </div>
+
+  <div class="hero-image-side">
+    <div class="hero-phone-frame">
+      <img src="ChatGPT_Image_7_juin_2026__16_59_08.png" alt="مساري — واجهة التطبيق">
+    </div>
+  </div>
+</section>
+
+<!-- PROBLEM -->
+<section id="problem">
+  <div class="section-label">المشكلة</div>
+  <h2 class="section-title">لماذا مساري؟</h2>
+  <p class="section-subtitle">يواجه آلاف الطلاب تحديات حقيقية عند التخطيط لمستقبلهم، مما يؤدي إلى قرارات غير مدروسة تؤثر على مسارهم الأكاديمي والمهني.</p>
+
+  <div class="problem-grid">
+    <div class="problem-card">
+      <div class="problem-num">1</div>
+      <p>صعوبة اختيار التخصص المناسب</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-num">2</div>
+      <p>نقص المعلومات حول الجامعات والمسارات الدراسية</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-num">3</div>
+      <p>عدم معرفة المنح الدراسية المتاحة</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-num">4</div>
+      <p>ضعف الربط بين الدراسة ومتطلبات سوق العمل</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-num">5</div>
+      <p>غياب التوجيه المستمر خلال المسار الدراسي</p>
+    </div>
+    <div class="problem-card">
+      <div class="problem-num">6</div>
+      <p>قرارات غير مدروسة تؤثر على المستقبل الأكاديمي والمهني</p>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section id="solution">
+  <div class="solution-layout">
+    <div>
+      <div class="section-label">الحل</div>
+      <h2 class="section-title">نقدم لكم مساري</h2>
+      <p class="section-subtitle">منصة متكاملة تجمع جميع خدمات التوجيه الدراسي والمهني في مكان واحد.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-item"><div class="feature-dot">✓</div><p>اختبار التوجيه المهني</p></div>
+      <div class="feature-item"><div class="feature-dot">✓</div><p>اقتراح المسارات المناسبة</p></div>
+      <div class="feature-item"><div class="feature-dot">✓</div><p>البحث عن المنح الدراسية</p></div>
+      <div class="feature-item"><div class="feature-dot">✓</div><p>خطط تحضير مخصصة</p></div>
+      <div class="feature-item"><div class="feature-dot">✓</div><p>تتبع التقدم الدراسي</p></div>
+      <div class="feature-item"><div class="feature-dot">✓</div><p>شبكة خريجين ومرشدين</p></div>
+      <div class="feature-item"><div class="feature-dot">✓</div><p>مساعد ذكي بالذكاء الاصطناعي</p></div>
+      <div class="feature-item"><div class="feature-dot">✓</div><p>تحليل سوق العمل</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEPS -->
+<section id="steps" style="background: rgba(255,255,255,0.02);">
+  <div class="steps-layout">
+    <div>
+      <div class="section-label">كيف يعمل؟</div>
+      <h2 class="section-title">رحلة الطالب مع مساري</h2>
+      <p class="section-subtitle">سبع خطوات واضحة تأخذك من نقطة البداية إلى سوق العمل.</p>
+    </div>
+    <div class="steps-list">
+      <div class="step-item">
+        <div class="step-left">
+          <div class="step-num" style="background:var(--purple);">1</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content">
+          <h4>اختبار التوجيه المهني</h4>
+          <p>أجب عن أسئلة بسيطة تكشف اهتماماتك وقدراتك الحقيقية</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-left">
+          <div class="step-num" style="background:var(--indigo);">2</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content">
+          <h4>تحليل بالذكاء الاصطناعي</h4>
+          <p>يحلل الذكاء الاصطناعي اهتماماتك ومهاراتك ويقترح التخصصات</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-left">
+          <div class="step-num" style="background:#5D3BE8;">3</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content">
+          <h4>توصيات مخصصة</h4>
+          <p>قائمة بالتخصصات والجامعات الأنسب لك مع نسب التوافق</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-left">
+          <div class="step-num" style="background:var(--purple);">4</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content">
+          <h4>خطة تحضير واضحة</h4>
+          <p>خطوات محددة للوصول إلى الجامعة أو التخصص المستهدف</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-left">
+          <div class="step-num" style="background:var(--indigo);">5</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content">
+          <h4>متابعة التقدم</h4>
+          <p>لوحة تحكم شخصية لتتبع إنجازاتك وتحديث خطتك</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-left">
+          <div class="step-num" style="background:#5D3BE8;">6</div>
+          <div class="step-line"></div>
+        </div>
+        <div class="step-content">
+          <h4>شبكة الخريجين</h4>
+          <p>تواصل مع خريجين ناجحين يشاركونك تجاربهم ونصائحهم</p>
+        </div>
+      </div>
+      <div class="step-item">
+        <div class="step-left">
+          <div class="step-num" style="background:var(--gold); color:var(--navy);">7</div>
+        </div>
+        <div class="step-content">
+          <h4>التخرج والانطلاق</h4>
+          <p>تخرج مستعداً لسوق العمل بمهارات ومعرفة متكاملة</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="section-label">المميزات</div>
+  <h2 class="section-title">لماذا يختلف مساري؟</h2>
+  <p class="section-subtitle">ست ميزات أساسية تجعل مساري المنصة الأكثر شمولاً للتوجيه الدراسي والمهني.</p>
+
+  <div class="feat6-grid">
+    <div class="feat6-card c1">
+      <div class="feat6-icon" style="background:rgba(123,63,228,0.15);">🎯</div>
+      <h4>اختبار التوجيه المهني</h4>
+      <p>اكتشف قدراتك واهتماماتك الحقيقية من خلال اختبار علمي متخصص يحلل شخصيتك ومهاراتك.</p>
+    </div>
+    <div class="feat6-card c2">
+      <div class="feat6-icon" style="background:rgba(75,110,245,0.15);">🎓</div>
+      <h4>المنح الدراسية</h4>
+      <p>وصول سريع لأكثر من 500 فرصة تمويل من جامعات ومؤسسات محلية ودولية في مكان واحد.</p>
+    </div>
+    <div class="feat6-card c3">
+      <div class="feat6-icon" style="background:rgba(93,59,232,0.15);">🗺️</div>
+      <h4>خريطة التحضير</h4>
+      <p>خطوات واضحة ومخصصة للوصول إلى الجامعة أو التخصص المستهدف مع جدول زمني دقيق.</p>
+    </div>
+    <div class="feat6-card c1">
+      <div class="feat6-icon" style="background:rgba(123,63,228,0.15);">🤝</div>
+      <h4>شبكة الخريجين</h4>
+      <p>تواصل مع خريجين ناجحين من تخصصك المستهدف واستفد من تجاربهم الواقعية ونصائحهم العملية.</p>
+    </div>
+    <div class="feat6-card c2">
+      <div class="feat6-icon" style="background:rgba(75,110,245,0.15);">🤖</div>
+      <h4>المساعد الذكي</h4>
+      <p>مساعد ذكي بالذكاء الاصطناعي متاح 24/7 يجيب على أسئلتك ويقدم إرشاداً شخصياً فورياً.</p>
+    </div>
+    <div class="feat6-card c3">
+      <div class="feat6-icon" style="background:rgba(93,59,232,0.15);">📊</div>
+      <h4>تحليل سوق العمل</h4>
+      <p>بيانات دقيقة ومحدّثة حول الوظائف المطلوبة والمهارات المستقبلية ومتوسطات الرواتب في المغرب.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TARGETS -->
+<section id="targets" style="background: rgba(255,255,255,0.02);">
+  <div class="section-label">الفئة المستهدفة</div>
+  <h2 class="section-title">لمن صمم مساري؟</h2>
+  <p class="section-subtitle"></p>
+  <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:16px;">
+    <div style="background:var(--navy2); border:1px solid rgba(123,63,228,0.25); border-radius:16px; padding:24px; text-align:center;">
+      <div style="font-size:32px; margin-bottom:12px;">🏫</div>
+      <p style="font-weight:700;">تلاميذ الثانوي</p>
+    </div>
+    <div style="background:var(--navy2); border:1px solid rgba(75,110,245,0.25); border-radius:16px; padding:24px; text-align:center;">
+      <div style="font-size:32px; margin-bottom:12px;">🎓</div>
+      <p style="font-weight:700;">طلبة الجامعات</p>
+    </div>
+    <div style="background:var(--navy2); border:1px solid rgba(93,59,232,0.25); border-radius:16px; padding:24px; text-align:center;">
+      <div style="font-size:32px; margin-bottom:12px;">🔄</div>
+      <p style="font-weight:700;">إعادة التوجيه المهني</p>
+    </div>
+    <div style="background:var(--navy2); border:1px solid rgba(123,63,228,0.25); border-radius:16px; padding:24px; text-align:center;">
+      <div style="font-size:32px; margin-bottom:12px;">🏛️</div>
+      <p style="font-weight:700;">المؤسسات التعليمية</p>
+    </div>
+    <div style="background:var(--navy2); border:1px solid rgba(75,110,245,0.25); border-radius:16px; padding:24px; text-align:center;">
+      <div style="font-size:32px; margin-bottom:12px;">📚</div>
+      <p style="font-weight:700;">مراكز التوجيه</p>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section id="compare">
+  <div class="section-label">المقارنة</div>
+  <h2 class="section-title">ما الذي يميزنا؟</h2>
+  <p class="section-subtitle"></p>
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th class="col-masari">مساري</th>
+        <th class="col-vs" style="width:80px;"></th>
+        <th class="col-trad">الحلول التقليدية</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td class="masari-col">مرافقة مستمرة طوال المسار</td>
+        <td><span class="vs-badge">VS</span></td>
+        <td class="trad-col">استشارة مؤقتة</td>
+      </tr>
+      <tr>
+        <td class="masari-col">منصة موحدة — كل شيء في مكان واحد</td>
+        <td><span class="vs-badge">VS</span></td>
+        <td class="trad-col">معلومات متفرقة</td>
+      </tr>
+      <tr>
+        <td class="masari-col">توجيه شخصي مبني على بياناتك</td>
+        <td><span class="vs-badge">VS</span></td>
+        <td class="trad-col">توجيه عام للجميع</td>
+      </tr>
+      <tr>
+        <td class="masari-col">تتبع التقدم والإنجازات</td>
+        <td><span class="vs-badge">VS</span></td>
+        <td class="trad-col">غياب المتابعة</td>
+      </tr>
+      <tr>
+        <td class="masari-col">تحليل سوق العمل بالبيانات</td>
+        <td><span class="vs-badge">VS</span></td>
+        <td class="trad-col">نقص البيانات</td>
+      </tr>
+      <tr>
+        <td class="masari-col">شبكة خريجين ومرشدين</td>
+        <td><span class="vs-badge">VS</span></td>
+        <td class="trad-col">لا يوجد مرشدون</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- BUSINESS -->
+<section id="business" style="background: rgba(255,255,255,0.02);">
+  <div class="section-label">نموذج الأعمال</div>
+  <h2 class="section-title">كيف سيحقق مساري الإيرادات؟</h2>
+  <p class="section-subtitle"></p>
+  <div class="biz-grid">
+    <div class="biz-card">
+      <div class="biz-header" style="background:var(--purple);">
+        <div class="biz-num">01</div>
+      </div>
+      <div class="biz-body">
+        <h4>اشتراك مجاني</h4>
+        <p>الوصول إلى الخدمات الأساسية واختبار التوجيه للجميع</p>
+      </div>
+    </div>
+    <div class="biz-card">
+      <div class="biz-header" style="background:var(--indigo);">
+        <div class="biz-num">02</div>
+      </div>
+      <div class="biz-body">
+        <h4>اشتراك مميز</h4>
+        <p>ميزات متقدمة وتحليلات أكثر تفصيلاً وأولوية في الدعم</p>
+      </div>
+    </div>
+    <div class="biz-card">
+      <div class="biz-header" style="background:#5D3BE8;">
+        <div class="biz-num">03</div>
+      </div>
+      <div class="biz-body">
+        <h4>شراكات مؤسسية</h4>
+        <p>الترويج لبرامج الجامعات والمنح وحلول للمؤسسات التعليمية</p>
+      </div>
+    </div>
+    <div class="biz-card">
+      <div class="biz-header" style="background:var(--gold);">
+        <div class="biz-num" style="color:var(--navy);">04</div>
+      </div>
+      <div class="biz-body">
+        <h4>خدمات مهنية</h4>
+        <p>تحسين السيرة الذاتية والإعداد للمقابلات وخدمات التوظيف</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+  <div class="section-label">خطة التطوير</div>
+  <h2 class="section-title">المراحل القادمة</h2>
+  <p class="section-subtitle"></p>
+  <div class="roadmap-track">
+    <div class="road-step">
+      <div class="road-circle" style="background:var(--purple);">1</div>
+      <div class="road-card">
+        <h4>إطلاق التطبيق</h4>
+        <p>اختبار التوجيه المهني والخدمات الأساسية</p>
+      </div>
+    </div>
+    <div class="road-step">
+      <div class="road-circle" style="background:var(--indigo);">2</div>
+      <div class="road-card">
+        <h4>نظام المنح</h4>
+        <p>التوصيات الذكية وقاعدة بيانات المنح</p>
+      </div>
+    </div>
+    <div class="road-step">
+      <div class="road-circle" style="background:#5D3BE8;">3</div>
+      <div class="road-card">
+        <h4>شبكة الخريجين</h4>
+        <p>برنامج الإرشاد والتواصل المهني</p>
+      </div>
+    </div>
+    <div class="road-step">
+      <div class="road-circle" style="background:var(--purple);">4</div>
+      <div class="road-card">
+        <h4>لوحة سوق العمل</h4>
+        <p>تحليلات متقدمة للوظائف والمهارات</p>
+      </div>
+    </div>
+    <div class="road-step">
+      <div class="road-circle" style="background:var(--gold); color:var(--navy);">5</div>
+      <div class="road-card">
+        <h4>التوسع العربي</h4>
+        <p>المغرب أولاً ثم المنطقة العربية بأكملها</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISION -->
+<section id="vision" style="background: rgba(255,255,255,0.02);">
+  <div class="section-label">الرؤية</div>
+  <h2 class="section-title">رؤيتنا</h2>
+  <p class="section-subtitle">أن يصبح مساري المرجع الأول للتوجيه الدراسي والمهني في المغرب والعالم العربي.</p>
+  <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:16px;">
+    <div style="background:var(--navy2); border-right:3px solid var(--purple); border-radius:0 14px 14px 0; padding:20px 24px;">
+      <p style="font-size:15px; line-height:1.7;">اتخاذ قرارات تعليمية أفضل بناءً على البيانات والتحليل</p>
+    </div>
+    <div style="background:var(--navy2); border-right:3px solid var(--indigo); border-radius:0 14px 14px 0; padding:20px 24px;">
+      <p style="font-size:15px; line-height:1.7;">مساعدة كل طالب على اكتشاف إمكاناته الحقيقية</p>
+    </div>
+    <div style="background:var(--navy2); border-right:3px solid #5D3BE8; border-radius:0 14px 14px 0; padding:20px 24px;">
+      <p style="font-size:15px; line-height:1.7;">الوصول إلى فرص تعليمية أكبر للجميع</p>
+    </div>
+    <div style="background:var(--navy2); border-right:3px solid var(--purple); border-radius:0 14px 14px 0; padding:20px 24px;">
+      <p style="font-size:15px; line-height:1.7;">رفع قابلية التوظيف لدى الشباب المغربي والعربي</p>
+    </div>
+    <div style="background:var(--navy2); border-right:3px solid var(--indigo); border-radius:0 14px 14px 0; padding:20px 24px;">
+      <p style="font-size:15px; line-height:1.7;">بناء جسر حقيقي بين التعليم وسوق العمل</p>
+    </div>
+    <div style="background:var(--navy2); border-right:3px solid var(--gold); border-radius:0 14px 14px 0; padding:20px 24px;">
+      <p style="font-size:15px; line-height:1.7;">الاستعداد لوظائف المستقبل والاقتصاد الرقمي</p>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING -->
+<section id="closing">
+  <div class="hero-orb orb1" style="right:auto; left:-100px; opacity:0.6;"></div>
+  <div class="hero-orb orb2" style="opacity:0.5;"></div>
+  <div class="closing-logo-icon">M</div>
+  <h2>مساري</h2>
+  <p class="tagline-desc">لسنا مجرد تطبيق للتوجيه الدراسي، بل شريك رقمي يرافق الطالب في كل خطوة نحو النجاح.</p>
+  <div class="gold-pill">"من أول اختيار... إلى أول وظيفة."</div>
+  <p class="thanks">شكراً لكم</p>
+</section>
+
+<footer>
+  <span>© 2026 مساري — جميع الحقوق محفوظة</span>
+  <div style="display:flex; gap:8px; align-items:center;">
+    <div style="width:8px;height:8px;border-radius:50%;background:var(--purple);"></div>
+    <div style="width:8px;height:8px;border-radius:50%;background:var(--indigo);"></div>
+    <div style="width:8px;height:8px;border-radius:50%;background:var(--gold);"></div>
+  </div>
+</footer>
+
+<script>
+  // Smooth scroll for nav
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  // Fade-in on scroll
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.style.opacity = '1';
+        e.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.problem-card, .feat6-card, .biz-card, .road-step, .feature-item').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
